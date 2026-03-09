@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aideology Studios — Creative Advertising Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+/* ─── CSS VARIABLES ──────────────────────────────────────── */
+:root {
+  --magenta:   #FF0090;
+  --void:      #050505;
+  --rich-dark: #111111;
+  --plum:      #1A001A;
+  --off-white: #F5F5F5;
+  --mid-gray:  #555555;
+  --magenta-glow: rgba(255,0,144,0.18);
+  --magenta-faint: rgba(255,0,144,0.06);
+}
+
+/* ─── RESET & BASE ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--void);
+  color: var(--off-white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { cursor: none; border: none; background: none; font-family: inherit; }
+
+/* ─── CUSTOM CURSOR ──────────────────────────────────────── */
+#cursor {
+  position: fixed; width: 12px; height: 12px;
+  background: var(--magenta); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+  mix-blend-mode: normal;
+}
+#cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1.5px solid var(--magenta); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, width 0.25s ease, height 0.25s ease, opacity 0.3s ease;
+  opacity: 0.55;
+}
+body.cursor-hover #cursor { width: 20px; height: 20px; opacity: 0.7; }
+body.cursor-hover #cursor-ring { width: 52px; height: 52px; opacity: 0.3; }
+
+/* ─── SCROLLBAR ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--magenta); border-radius: 2px; }
+
+/* ─── UTILITY ────────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.tag {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 400;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255,0,144,0.35), 0 0 18px rgba(255,0,144,0.2);
+  color: var(--magenta); border: 1px solid var(--magenta);
+  padding: 5px 14px; border-radius: 2px;
+  margin-bottom: 1.4rem;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5.4vw, 5rem);
+  font-weight: 400; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase;
+  color: var(--off-white);
+}
+.section-title span { color: var(--magenta); text-shadow: 0 0 14px rgba(255,0,144,0.28); }
+.reveal {
+  opacity: 0; transform: translateY(38px);
+  transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+
+.glow-label,
+.tag,
+.hero-eyebrow-text,
+.work-cat,
+.contact-item-label,
+.service-num {
+  text-shadow: 0 0 10px rgba(255,0,144,0.35), 0 0 18px rgba(255,0,144,0.18);
+}
+
+/* ─── NOISE OVERLAY ──────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9990;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022; pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  padding: 1.4rem 0;
+  transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(5,5,5,0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255,0,144,0.1);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; font-weight: 400;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--off-white);
+}
+.nav-logo span { color: var(--magenta); }
+.nav-links {
+  display: flex; align-items: center; gap: 2.4rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(245,245,245,0.65);
+  transition: color 0.25s ease; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1.5px; background: var(--magenta);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--off-white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--magenta); color: var(--off-white) !important;
+  padding: 9px 22px; border-radius: 3px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem !important; font-weight: 700 !important;
+  letter-spacing: 0.24em !important; text-transform: uppercase;
+  transition: background 0.25s ease, transform 0.2s ease !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: #cc0073 !important; transform: translateY(-1px); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  padding: 4px; cursor: none;
+}
+.hamburger span {
+  display: block; width: 24px; height: 1.5px;
+  background: var(--off-white); transition: all 0.3s ease;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu {
+  display: none; position: fixed; inset: 0; z-index: 800;
+  background: rgba(5,5,5,0.97); flex-direction: column;
+  align-items: center; justify-content: center; gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--off-white); transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--magenta); }
+
+/* ═══════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  background: var(--void);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  position: relative; overflow: hidden; padding-bottom: 5rem;
+}
+
+/* grid background */
+#hero::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,0,144,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,144,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+.hero-bg-glow {
+  position: absolute; top: -10%; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(255,0,144,0.15) 0%, transparent 70%);
+  pointer-events: none; z-index: 1;
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scale(1.08); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding-top: 10rem;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+.hero-eyebrow-line {
+  width: 40px; height: 1px; background: var(--magenta);
+}
+.hero-eyebrow-text {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.32em;
+  text-transform: uppercase; color: var(--magenta);
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.8rem, 9vw, 8.8rem);
+  font-weight: 400; line-height: 0.9;
+  letter-spacing: 0.02em; text-transform: uppercase; color: var(--off-white);
+  margin-bottom: 1.6rem;
+}
+.hero-title .accent { color: var(--magenta); text-shadow: 0 0 18px rgba(255,0,144,0.32), 0 0 28px rgba(255,0,144,0.18); }
+.hero-title .outline {
+  -webkit-text-stroke: 1.5px var(--off-white);
+  color: transparent;
+  letter-spacing: 0.05em;
+}
+.hero-sub {
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 300; color: rgba(245,245,245,0.82);
+  max-width: 500px; margin-bottom: 2.8rem; line-height: 1.7;
+}
+.hero-sub em { color: var(--magenta); font-style: normal; font-weight: 600; }
+.hero-actions { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--magenta); color: var(--off-white);
+  padding: 14px 32px; border-radius: 3px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 0 30px rgba(255,0,144,0.25);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 40px rgba(255,0,144,0.4); }
+.btn-primary svg { transition: transform 0.25s ease; }
+.btn-primary:hover svg { transform: translateX(4px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid rgba(245,245,245,0.2); color: var(--off-white);
+  padding: 14px 32px; border-radius: 3px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.btn-ghost:hover { border-color: var(--magenta); color: var(--magenta); }
+
+/* ticker */
+.hero-ticker-wrap {
+  position: relative; z-index: 2;
+  margin-top: 4rem; overflow: hidden;
+  border-top: 1px solid rgba(255,0,144,0.12);
+  border-bottom: 1px solid rgba(255,0,144,0.12);
+  padding: 1rem 0;
+}
+.hero-ticker {
+  display: flex; white-space: nowrap;
+  animation: ticker 28s linear infinite;
+}
+.hero-ticker span {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.88rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(245,245,245,0.25); padding: 0 2rem;
+}
+.hero-ticker span.dot { color: var(--magenta); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* hero stats */
+.hero-stats {
+  position: absolute; right: 0; bottom: 5rem; z-index: 2;
+  display: flex; flex-direction: column; gap: 2rem;
+  padding-right: 2rem;
+}
+.hero-stat-item { text-align: right; }
+.hero-stat-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 3rem; font-weight: 400; letter-spacing: 0.04em;
+  line-height: 1; color: var(--off-white);
+}
+.hero-stat-num span { color: var(--magenta); }
+.hero-stat-label {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.86rem; color: var(--mid-gray); letter-spacing: 0.28em;
+  text-transform: uppercase; font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════════════════════ */
+#about {
+  background: var(--rich-dark);
+  padding: 8rem 0;
+  position: relative; overflow: hidden;
+}
+#about::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+}
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-img-wrap {
+  position: relative; border-radius: 4px; overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--plum);
+}
+.about-img-wrap::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(135deg, rgba(255,0,144,0.12) 0%, transparent 60%);
+}
+.about-img-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #1a001a 0%, #0d000d 50%, #050505 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.about-img-icon {
+  font-size: 6rem; opacity: 0.12;
+  font-family: 'Bebas Neue', sans-serif; font-weight: 800;
+  color: var(--magenta); letter-spacing: -0.05em;
+}
+.about-badge {
+  position: absolute; bottom: -1.5rem; right: -1.5rem; z-index: 3;
+  width: 110px; height: 110px;
+  background: var(--magenta); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 8px;
+  box-shadow: 0 0 40px rgba(255,0,144,0.4);
+}
+.about-badge-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; font-weight: 400; letter-spacing: 0.06em;
+  line-height: 1; color: white;
+}
+.about-badge-text {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(255,255,255,0.8);
+  line-height: 1.3;
+}
+.about-corner-line {
+  position: absolute; top: -12px; left: -12px; z-index: 2;
+  width: 60px; height: 60px;
+  border-top: 2px solid var(--magenta);
+  border-left: 2px solid var(--magenta);
+  border-radius: 1px;
+}
+.about-text h3 {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255,0,144,0.28);
+  color: var(--magenta); margin-bottom: 0.6rem;
+}
+.about-text p {
+  color: rgba(245,245,245,0.82); font-size: 0.95rem; line-height: 1.8; font-family: 'DM Sans', sans-serif; font-weight: 300;
+  margin-bottom: 1.4rem;
+}
+.about-features {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+  margin-top: 2rem;
+}
+.about-feat {
+  background: var(--plum); border: 1px solid rgba(255,0,144,0.1);
+  border-radius: 4px; padding: 1.2rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.about-feat:hover { border-color: rgba(255,0,144,0.35); transform: translateY(-2px); }
+.about-feat-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+.about-feat-title {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--off-white); margin-bottom: 0.3rem;
+}
+.about-feat-desc { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--mid-gray); line-height: 1.6; font-weight: 300; }
+
+/* ═══════════════════════════════════════════════════════════
+   WORKS
+═══════════════════════════════════════════════════════════ */
+#works {
+  background: var(--void);
+  padding: 8rem 0;
+  position: relative;
+}
+.works-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 4rem; gap: 2rem; flex-wrap: wrap;
+}
+.works-header-left {}
+.works-header-right {
+  max-width: 360px; color: rgba(245,245,245,0.5);
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem; line-height: 1.75; font-weight: 300;
+}
+.works-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.work-card {
+  position: relative; border-radius: 6px; overflow: hidden;
+  background: var(--plum);
+  border: 1px solid rgba(255,0,144,0.08);
+  cursor: none;
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease, border-color 0.35s ease;
+  aspect-ratio: 16/10;
+}
+.work-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(255,0,144,0.18);
+  border-color: rgba(255,0,144,0.3);
+}
+.work-card.featured {
+  grid-column: span 2; aspect-ratio: 16/8;
+}
+/* video fill */
+.work-card video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: opacity 0.4s ease;
+}
+/* fallback gradient bg when no video */
+.work-card-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--plum) 0%, #0d000d 100%);
+}
+.work-card-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(0deg, rgba(5,5,5,0.88) 0%, rgba(5,5,5,0.15) 55%, transparent 100%);
+  opacity: 0.85; transition: opacity 0.3s ease;
+}
+.work-card:hover .work-card-overlay { opacity: 0.65; }
+.work-card-content {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+  padding: 1.6rem;
+  transform: translateY(6px);
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+}
+.work-card:hover .work-card-content { transform: translateY(0); }
+.work-cat {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.28em;
+  text-shadow: 0 0 12px rgba(255,0,144,0.3);
+  text-transform: uppercase; color: var(--magenta);
+  margin-bottom: 0.4rem;
+}
+.work-title {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--off-white); margin-bottom: 0.3rem;
+}
+.work-desc {
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: rgba(245,245,245,0.78); line-height: 1.6; font-weight: 300;
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+}
+.work-card:hover .work-desc { max-height: 80px; }
+/* play button */
+.work-play {
+  position: absolute; top: 50%; left: 50%; z-index: 4;
+  transform: translate(-50%, -50%) scale(0.85);
+  width: 52px; height: 52px;
+  background: rgba(255,0,144,0.85); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.work-card:hover .work-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.work-play svg { fill: white; margin-left: 3px; }
+
+/* video placeholder gradient patterns */
+.work-card-pattern {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 4rem; font-weight: 800;
+  color: rgba(255,0,144,0.08); letter-spacing: -0.02em;
+  overflow: hidden;
+}
+.work-card-pattern::after {
+  content: attr(data-letter);
+  font-size: 14rem; position: absolute; right: -2rem; bottom: -3rem;
+  color: rgba(255,0,144,0.04);
+}
+
+/* modal overlay */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 990;
+  background: rgba(5,5,5,0.95); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  align-items: center; justify-content: center; padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--rich-dark); border: 1px solid rgba(255,0,144,0.15);
+  border-radius: 8px; max-width: 780px; width: 100%;
+  overflow: hidden; animation: modalIn 0.4s cubic-bezier(.22,1,.36,1);
+}
+@keyframes modalIn { from { opacity:0; transform: scale(0.93) translateY(20px); } to { opacity:1; transform: scale(1) translateY(0); } }
+.modal-video {
+  width: 100%; aspect-ratio: 16/9;
+  background: var(--plum); position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-video-placeholder {
+  font-family: 'Bebas Neue', sans-serif; font-size: 5.5rem; font-weight: 400; letter-spacing: 0.08em;
+  color: rgba(255,0,144,0.15);
+}
+.modal-info { padding: 2rem; }
+.modal-info h2 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.modal-info p { color: rgba(245,245,245,0.55); font-size: 0.95rem; line-height: 1.75; }
+.modal-close {
+  position: absolute; top: 1.2rem; right: 1.5rem;
+  font-size: 1.6rem; color: var(--mid-gray); cursor: none;
+  transition: color 0.2s; background: none; border: none; line-height: 1;
+}
+.modal-close:hover { color: var(--magenta); }
+.modal-inner-wrap { position: relative; }
+
+/* ═══════════════════════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════════════════════ */
+#services {
+  background: var(--rich-dark);
+  padding: 8rem 0;
+  position: relative;
+}
+#services::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,0,144,0.4), transparent);
+}
+.services-header { text-align: center; margin-bottom: 4.5rem; }
+.services-header p {
+  max-width: 520px; margin: 1.2rem auto 0;
+  color: rgba(245,245,245,0.5); font-size: 1rem; line-height: 1.7;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+  background: rgba(255,0,144,0.08); border: 1px solid rgba(255,0,144,0.08);
+  border-radius: 6px; overflow: hidden;
+}
+.service-item {
+  background: var(--rich-dark);
+  padding: 2.8rem 2rem;
+  transition: background 0.3s ease;
+  position: relative;
+}
+.service-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--magenta-faint), transparent);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.service-item:hover { background: #141414; }
+.service-item:hover::after { opacity: 1; }
+.service-num {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,0,144,0.4); margin-bottom: 1.4rem;
+}
+.service-icon {
+  width: 46px; height: 46px; background: var(--plum);
+  border: 1px solid rgba(255,0,144,0.15); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 1.4rem;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.service-item:hover .service-icon {
+  border-color: rgba(255,0,144,0.4);
+  background: rgba(255,0,144,0.08);
+}
+.service-name {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--off-white); margin-bottom: 0.7rem;
+}
+.service-desc { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--mid-gray); line-height: 1.75; font-weight: 300; }
+
+/* ═══════════════════════════════════════════════════════════
+   SOCIAL
+═══════════════════════════════════════════════════════════ */
+#social {
+  background: var(--void);
+  padding: 7rem 0;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.social-glow {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(255,0,144,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+#social .section-title { margin-bottom: 0.8rem; }
+#social .section-sub {
+  font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: rgba(245,245,245,0.74); font-weight: 300; margin-bottom: 3.5rem;
+}
+.social-icons {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.8rem; flex-wrap: wrap;
+}
+.social-icon-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+}
+.social-icon {
+  width: 66px; height: 66px;
+  background: var(--plum);
+  border: 1px solid rgba(255,0,144,0.12);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1),
+              border-color 0.3s ease,
+              background 0.3s ease,
+              box-shadow 0.3s ease;
+}
+.social-icon:hover {
+  transform: translateY(-6px) scale(1.08);
+  border-color: var(--magenta);
+  background: rgba(255,0,144,0.1);
+  box-shadow: 0 12px 35px rgba(255,0,144,0.2);
+}
+.social-icon svg { transition: fill 0.3s ease; }
+.social-icon:hover svg { fill: var(--magenta); }
+.social-label {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.32em;
+  text-transform: uppercase; color: var(--mid-gray);
+  transition: color 0.3s ease;
+}
+.social-icon-wrap:hover .social-label { color: var(--magenta); }
+
+/* ═══════════════════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════════════════ */
+#contact {
+  background: var(--rich-dark);
+  padding: 8rem 0;
+  position: relative;
+}
+#contact::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,0,144,0.4), transparent);
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem;
+  align-items: start;
+}
+.contact-info h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 400; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.contact-info h2 span { color: var(--magenta); }
+.contact-info p {
+  color: rgba(245,245,245,0.8); font-size: 0.94rem; line-height: 1.8; font-family: 'DM Sans', sans-serif; font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+.contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+}
+.contact-item-icon {
+  width: 40px; height: 40px; min-width: 40px;
+  background: var(--plum); border: 1px solid rgba(255,0,144,0.15);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.contact-item-label {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--magenta); margin-bottom: 0.2rem;
+}
+.contact-item-value { font-family: 'DM Sans', sans-serif; font-size: 0.94rem; color: rgba(245,245,245,0.82); font-weight: 300; }
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group label {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--mid-gray);
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: var(--plum); border: 1px solid rgba(255,0,144,0.1);
+  border-radius: 3px; padding: 13px 16px;
+  color: var(--off-white); font-family: 'DM Sans', sans-serif;
+  font-size: 0.94rem; font-weight: 300; outline: none; transition: border-color 0.25s ease;
+  width: 100%;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: rgba(255,0,144,0.45); }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(245,245,245,0.2); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-group select { appearance: none; cursor: none; }
+.form-group select option { background: var(--rich-dark); }
+.btn-submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--magenta); color: white;
+  padding: 15px 36px; border-radius: 3px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  border: none; cursor: none; width: 100%;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 30px rgba(255,0,144,0.2);
+}
+.btn-submit:hover { background: #cc0073; transform: translateY(-2px); box-shadow: 0 8px 40px rgba(255,0,144,0.35); }
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+footer {
+  background: var(--void);
+  border-top: 1px solid rgba(255,0,144,0.1);
+  padding: 2.5rem 0;
+}
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--off-white);
+}
+.footer-logo span { color: var(--magenta); }
+.footer-copy {
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--mid-gray); letter-spacing: 0.04em; font-weight: 300;
+}
+.footer-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.footer-links a {
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--mid-gray); letter-spacing: 0.04em; font-weight: 300;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--magenta); }
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .works-grid { grid-template-columns: 1fr 1fr; }
+  .work-card.featured { grid-column: span 2; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats { display: none; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-visual { order: -1; }
+  .works-grid { grid-template-columns: 1fr; }
+  .work-card.featured { grid-column: span 1; aspect-ratio: 16/10; }
+  .services-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+  .works-header { flex-direction: column; align-items: flex-start; }
+  .about-features { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size: 2.8rem; }
+  .about-badge { width: 90px; height: 90px; bottom: -1rem; right: -1rem; }
+  .about-badge-num { font-size: 1.6rem; }
+  .social-icon { width: 56px; height: 56px; }
+  .social-icons { gap: 1.2rem; }
+  .container { padding: 0 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Aide<span>ology</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:+919640949975" class="nav-cta">Get Started</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#works" class="mobile-link">Works</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Creative Advertising Studio</span>
+      </div>
+      <h1 class="hero-title reveal" style="transition-delay:0.1s">
+        Smarter<br>
+        <span class="accent">Ideas.</span><br>
+        <span class="outline">Stronger</span><br>
+        Impact.
+      </h1>
+      <p class="hero-sub reveal" style="transition-delay:0.2s">
+        We blend <em>AI & creativity</em> to deliver advertising that captures attention, drives engagement, and delivers real results.
+      </p>
+      <div class="hero-actions reveal" style="transition-delay:0.3s">
+        <a href="#works" class="btn-primary">
+          View Our Work
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="btn-ghost">Start a Project</a>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div class="hero-stats reveal" style="transition-delay:0.4s">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-label">Projects Delivered</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">30<span>+</span></div>
+        <div class="hero-stat-label">Brands Empowered</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">3<span>x</span></div>
+        <div class="hero-stat-label">Avg. Engagement Lift</div>
+      </div>
+    </div>
+  </div>
+  <!-- Ticker -->
+  <div class="hero-ticker-wrap">
+    <div class="hero-ticker" id="ticker">
+      <span>AI-Powered Advertising</span><span class="dot">✦</span>
+      <span>Brand Strategy</span><span class="dot">✦</span>
+      <span>Video Generation</span><span class="dot">✦</span>
+      <span>Creative Direction</span><span class="dot">✦</span>
+      <span>Social Media</span><span class="dot">✦</span>
+      <span>Motion Graphics</span><span class="dot">✦</span>
+      <span>AI-Powered Advertising</span><span class="dot">✦</span>
+      <span>Brand Strategy</span><span class="dot">✦</span>
+      <span>Video Generation</span><span class="dot">✦</span>
+      <span>Creative Direction</span><span class="dot">✦</span>
+      <span>Social Media</span><span class="dot">✦</span>
+      <span>Motion Graphics</span><span class="dot">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Visual -->
+      <div class="about-visual reveal">
+        <div class="about-corner-line"></div>
+        <div class="about-img-wrap">
+          <div class="about-img-inner">
+            <div class="about-img-icon">AI</div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">5+</div>
+          <div class="about-badge-text">Years of Creative Excellence</div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="about-text">
+        <div class="tag reveal">About Us</div>
+        <h2 class="section-title reveal" style="transition-delay:0.1s">
+          Where <span>AI</span> Meets<br>Creative Vision
+        </h2>
+        <p class="reveal" style="transition-delay:0.15s;margin-top:1.4rem">
+          At Aideology Studios, we're not just an advertising agency — we're a creative technology lab that merges artificial intelligence with human artistry to produce advertising that truly resonates.
+        </p>
+        <p class="reveal" style="transition-delay:0.2s">
+          From AI-powered video generation to personalized brand messaging, we help businesses stand out in today's digital landscape with speed, precision, and impact.
+        </p>
+        <div class="about-features reveal" style="transition-delay:0.25s">
+          <div class="about-feat">
+            <div class="about-feat-icon">⚡</div>
+            <div class="about-feat-title">AI-Driven</div>
+            <div class="about-feat-desc">Cutting-edge AI tools for faster, smarter creative output.</div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">🎯</div>
+            <div class="about-feat-title">Targeted</div>
+            <div class="about-feat-desc">Precision messaging that reaches the right audience.</div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">🎨</div>
+            <div class="about-feat-title">Creative</div>
+            <div class="about-feat-desc">Human-led creative direction with bold visual identity.</div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">📈</div>
+            <div class="about-feat-title">Results</div>
+            <div class="about-feat-desc">Measurable engagement and real business outcomes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WORKS ═══════ -->
+<section id="works">
+  <div class="container">
+    <div class="works-header">
+      <div class="works-header-left">
+        <div class="tag reveal">Portfolio</div>
+        <h2 class="section-title reveal" style="transition-delay:0.1s">Our Recent <span>Works</span></h2>
+      </div>
+      <p class="works-header-right reveal" style="transition-delay:0.15s">
+        Explore how we've helped brands capture attention and drive real results through AI-powered advertising.
+      </p>
+    </div>
+
+    <div class="works-grid">
+
+      <!-- Card 1 – Featured -->
+      <div class="work-card featured reveal" data-modal="1" style="transition-delay:0.1s">
+        <div class="work-card-bg"></div>
+        <div class="work-card-pattern" data-letter="01">BRAND</div>
+        <div class="work-card-overlay"></div>
+        <div class="work-play">
+          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l12 6-12 6V4z"/></svg>
+        </div>
+        <div class="work-card-content">
+          <span class="work-cat">Brand Film</span>
+          <div class="work-title">UrbanPulse — Brand Launch Campaign</div>
+          <div class="work-desc">A full-scale AI-generated brand film that drove 340% increase in social engagement within the first week of launch.</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="work-card reveal" data-modal="2" style="transition-delay:0.15s">
+        <div class="work-card-bg" style="background:linear-gradient(135deg,#1a001a,#0a0010)"></div>
+        <div class="work-card-pattern" data-letter="02">MOTION</div>
+        <div class="work-card-overlay"></div>
+        <div class="work-play">
+          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l12 6-12 6V4z"/></svg>
+        </div>
+        <div class="work-card-content">
+          <span class="work-cat">Motion Graphics</span>
+          <div class="work-title">NovaBite — Product Reveal</div>
+          <div class="work-desc">Dynamic product reveal with AI-generated motion graphics for a F&B brand re-launch.</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="work-card reveal" data-modal="3" style="transition-delay:0.2s">
+        <div class="work-card-bg" style="background:linear-gradient(135deg,#100010,#05000a)"></div>
+        <div class="work-card-pattern" data-letter="03">SOCIAL</div>
+        <div class="work-card-overlay"></div>
+        <div class="work-play">
+          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l12 6-12 6V4z"/></svg>
+        </div>
+        <div class="work-card-content">
+          <span class="work-cat">Social Campaign</span>
+          <div class="work-title">LuxeHome — Digital Campaign</div>
+          <div class="work-desc">30-second AI ad series designed for Instagram Reels and YouTube Shorts.</div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="work-card reveal" data-modal="4" style="transition-delay:0.25s">
+        <div class="work-card-bg" style="background:linear-gradient(135deg,#0d001a,#060006)"></div>
+        <div class="work-card-pattern" data-letter="04">AD</div>
+        <div class="work-card-overlay"></div>
+        <div class="work-play">
+          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l12 6-12 6V4z"/></svg>
+        </div>
+        <div class="work-card-content">
+          <span class="work-cat">Video Ad</span>
+          <div class="work-title">TechVault — Performance Ad</div>
+          <div class="work-desc">High-conversion performance video ad created in 48 hours using AI pipeline.</div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="work-card reveal" data-modal="5" style="transition-delay:0.3s">
+        <div class="work-card-bg" style="background:linear-gradient(135deg,#150010,#080008)"></div>
+        <div class="work-card-pattern" data-letter="05">BRAND</div>
+        <div class="work-card-overlay"></div>
+        <div class="work-play">
+          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l12 6-12 6V4z"/></svg>
+        </div>
+        <div class="work-card-content">
+          <span class="work-cat">Brand Identity</span>
+          <div class="work-title">Vestige — Identity &amp; Launch Film</div>
+          <div class="work-desc">Complete visual identity and cinematic launch film for an emerging fashion brand.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="tag reveal">What We Do</div>
+      <h2 class="section-title reveal" style="transition-delay:0.1s">Our <span>Capabilities</span></h2>
+      <p class="reveal" style="transition-delay:0.15s">
+        Every service we offer is supercharged with AI, delivering creative output faster and smarter than traditional agencies.
+      </p>
+    </div>
+    <div class="services-grid reveal" style="transition-delay:0.2s">
+
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <div class="service-icon">🎬</div>
+        <div class="service-name">AI Video Production</div>
+        <div class="service-desc">High-quality brand films, product videos, and ad creatives generated with cutting-edge AI tools.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <div class="service-icon">📱</div>
+        <div class="service-name">Social Media Advertising</div>
+        <div class="service-desc">Platform-native content for Instagram, YouTube, Facebook, and LinkedIn that converts.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <div class="service-icon">✨</div>
+        <div class="service-name">Motion Graphics</div>
+        <div class="service-desc">Dynamic motion graphics and animated brand elements that bring your identity to life.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <div class="service-icon">🎯</div>
+        <div class="service-name">Brand Strategy</div>
+        <div class="service-desc">Data-informed brand positioning, messaging frameworks, and creative strategy.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <div class="service-icon">🖼️</div>
+        <div class="service-name">Creative Direction</div>
+        <div class="service-desc">Full creative direction from concept to delivery — visual identity, tone, and storytelling.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">06</div>
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Rapid Ad Prototyping</div>
+        <div class="service-desc">15-second to 60-second ad concepts produced in as little as 48 hours for fast-moving brands.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SOCIAL FOLLOW ═══════ -->
+<section id="social">
+  <div class="social-glow"></div>
+  <div class="container">
+    <div class="tag reveal">Stay Connected</div>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Follow Our <span>Journey</span></h2>
+    <p class="section-sub reveal" style="transition-delay:0.15s">
+      Join our community for inspiration, behind-the-scenes content, and the latest in AI advertising.
+    </p>
+    <div class="social-icons reveal" style="transition-delay:0.2s">
+
+      <!-- Facebook -->
+      <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon-wrap">
+        <div class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(245,245,245,0.6)">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </div>
+        <span class="social-label">Facebook</span>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-wrap">
+        <div class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(245,245,245,0.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="rgba(245,245,245,0.6)" stroke="none"/>
+          </svg>
+        </div>
+        <span class="social-label">Instagram</span>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-wrap">
+        <div class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(245,245,245,0.6)">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </div>
+        <span class="social-label">LinkedIn</span>
+      </a>
+
+      <!-- YouTube -->
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="social-icon-wrap">
+        <div class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(245,245,245,0.6)">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--rich-dark)"/>
+          </svg>
+        </div>
+        <span class="social-label">YouTube</span>
+      </a>
+
+      <!-- Twitter / X -->
+      <a href="https://twitter.com" target="_blank" rel="noopener" class="social-icon-wrap">
+        <div class="social-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(245,245,245,0.6)">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </div>
+        <span class="social-label">Twitter / X</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="contact-info">
+        <div class="tag reveal">Get In Touch</div>
+        <h2 class="reveal" style="transition-delay:0.1s">Let's Create Something <span>Remarkable</span></h2>
+        <p class="reveal" style="transition-delay:0.15s">
+          Ready to take your brand to the next level with AI-powered advertising? We'd love to hear about your project.
+        </p>
+        <div class="contact-details reveal" style="transition-delay:0.2s">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Pragathi Nagar, Hyderabad, Telangana, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value"><a href="tel:+919640949975">+91 9640949975</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:connect@aideologystudios.com">connect@aideologystudios.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">💬</div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-value"><a href="https://wa.me/919640949975" target="_blank">Message us on WhatsApp</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="reveal" style="transition-delay:0.25s">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="e.g. Rahul Sharma"/>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="you@company.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210"/>
+          </div>
+          <div class="form-group">
+            <label>Service Interested In</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>AI Video Production</option>
+              <option>Social Media Advertising</option>
+              <option>Motion Graphics</option>
+              <option>Brand Strategy</option>
+              <option>Creative Direction</option>
+              <option>Rapid Ad Prototyping</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell Us About Your Project</label>
+            <textarea placeholder="Describe your brand, goals, and what you're looking to achieve..."></textarea>
+          </div>
+          <button type="button" class="btn-submit" id="submitBtn">
+            Send Message
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p id="formMsg" style="text-align:center;font-size:0.85rem;color:var(--magenta);display:none;margin-top:0.5rem">
+            ✓ Message sent! We'll be in touch within 24 hours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Aide<span>ology</span> Studios</div>
+      <p class="footer-copy">© 2025 Aideology Studios. All Rights Reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ PROJECT MODAL ═══════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-inner-wrap">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-box" id="modalBox">
+      <div class="modal-video">
+        <div class="modal-video-placeholder" id="modalVideoPlaceholder">▶</div>
+      </div>
+      <div class="modal-info">
+        <h2 id="modalTitle">Project Title</h2>
+        <p id="modalDesc">Project description goes here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ JAVASCRIPT ═══════ -->
+<script>
+/* ─── CURSOR ─────────────────────────────────────────────── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  ring.style.left  = rx + 'px'; ring.style.top  = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a, button, .work-card, .service-item, .social-icon, .about-feat').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ─── NAV SCROLL ─────────────────────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ─── HAMBURGER ──────────────────────────────────────────── */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(l => {
+  l.addEventListener('click', () => { ham.classList.remove('open'); mob.classList.remove('open'); });
+});
+
+/* ─── SCROLL REVEAL ──────────────────────────────────────── */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+/* ─── WORK CARD TILT ─────────────────────────────────────── */
+document.querySelectorAll('.work-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform = `translateY(-6px) scale(1.01) rotateX(${-y*5}deg) rotateY(${x*5}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+/* ─── MODAL ──────────────────────────────────────────────── */
+const projects = {
+  1: { title: 'UrbanPulse — Brand Launch Campaign', desc: 'A full-scale AI-generated brand film that drove a 340% increase in social engagement within the first week of launch. Produced in 5 days from concept to delivery using our proprietary AI pipeline and human creative direction.' },
+  2: { title: 'NovaBite — Product Reveal', desc: 'Dynamic product reveal video with AI-generated motion graphics for a food & beverage brand re-launch. The campaign reached 1.2M impressions across Instagram and YouTube Shorts.' },
+  3: { title: 'LuxeHome — Digital Campaign', desc: 'A 30-second AI ad series designed for Instagram Reels and YouTube Shorts, featuring photorealistic AI-generated lifestyle visuals that drove a 28% lift in e-commerce conversions.' },
+  4: { title: 'TechVault — Performance Ad', desc: 'High-conversion performance video ad created in 48 hours using our AI rapid prototyping pipeline. Achieved 3.8x ROAS in the first month of campaign run.' },
+  5: { title: 'Vestige — Identity & Launch Film', desc: 'Complete visual identity and cinematic launch film for an emerging fashion brand. The AI-powered fashion film was shortlisted at a regional creative awards event.' },
+};
+const overlay = document.getElementById('modalOverlay');
+const mTitle  = document.getElementById('modalTitle');
+const mDesc   = document.getElementById('modalDesc');
+document.querySelectorAll('.work-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const id = card.dataset.modal;
+    const p = projects[id];
+    if (p) { mTitle.textContent = p.title; mDesc.textContent = p.desc; }
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ─── FORM SUBMIT ────────────────────────────────────────── */
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const msg = document.getElementById('formMsg');
+  msg.style.display = 'block';
+  setTimeout(() => { msg.style.display = 'none'; }, 5000);
+});
+</script>
+</body>
+</html>
